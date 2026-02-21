@@ -3,6 +3,26 @@ Overview
 
 This project performs binary classification of gene expression data from the GEO dataset GSE19804 using machine learning models.
 
+Biological Background
+
+GSE19804 contains gene expression profiles from lung cancer patients, comparing tumor tissue with adjacent normal lung tissue.
+Lung cancer remains one of the leading causes of cancer mortality worldwide. Accurate molecular classification using gene expression data enables:
+Early detection
+Biomarker discovery
+Personalized therapeutic strategies
+This project treats the task as a binary classification problem (Tumor vs Normal) using high-dimensional transcriptomic data.
+
+Dataset Characteristics
+Samples: ~120 (Tumor + Normal)
+Features: ~20,000+ genes (before filtering)
+Problem type: High-dimensional, low-sample-size (p >> n)
+This setting is particularly prone to:
+Overfitting
+Multicollinearity
+Curse of dimensionality
+Variance-based filtering was applied to remove near-constant genes and reduce noise before model training.
+
+
 The workflow includes:
 Data loading and preprocessing
 Feature filtering (variance-based selection)
